@@ -1,0 +1,9 @@
+product:
+  name: "Participatie Note"
+  nominal: 1000
+  maturity: 5
+  legs:
+    - name: "maturity payoff"
+      leg_type: maturity
+      condition: "S_T >= 0.7 * S0 or S_T < 0.7 * S0"
+      payoff: "np.where(S_T >= 0.7*S0, nominal * np.maximum(1, 1 + 1.6*(S_T/S0 - 1)), nominal * (S_T/S0))"

@@ -1,0 +1,13 @@
+product:
+  name: "Index Garantie Note"
+  nominal: 1000
+  maturity: 6
+  legs:
+    - name: "maturity protected payoff"
+      leg_type: maturity
+      condition: "True"
+      payoff: |
+        nominal * np.maximum(
+          0.9,
+          1 + 1.2*(np.minimum(S_T/S0, 1.3) - 1)
+        )

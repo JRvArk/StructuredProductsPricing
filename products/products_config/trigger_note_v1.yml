@@ -1,0 +1,20 @@
+product:
+  name: "Trigger Note"
+  nominal: 1000
+  maturity: 5
+  legs:
+    - name: "annual coupon"
+      leg_type: coupon
+      frequency: annual
+      memory: true
+      condition: "S_t >= 0.8 * S0"
+      payoff: "nominal * 0.08"
+    - name: "autocall redemption"
+      leg_type: autocall
+      frequency: annual
+      condition: "S_t >= 1.0 * S0"
+      payoff: "nominal"
+    - name: "maturity protection"
+      leg_type: maturity
+      condition: "S_T < 0.6 * S0 or S_T >= 0.6 * S0"
+      payoff: "np.where(S_T >= 0.6 * S0, nominal, nominal * (S_T / S0))"

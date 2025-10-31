@@ -1,0 +1,21 @@
+GBM:
+  S0: 100
+  r: 0.02
+  sigma: 0.20
+  dt: 0.0825
+  T: 5
+  n_sims: 100000
+  seed: 42
+
+Heston:
+  S0: 100
+  r: 0.02
+  v0: 0.04
+  kappa: 2.0
+  theta: 0.04
+  xi: 0.1
+  rho: -0.7
+  dt: 0.0825
+  T: 5
+  n_sims: 100000
+  seed: 42

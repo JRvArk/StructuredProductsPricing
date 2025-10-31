@@ -1,0 +1,20 @@
+product:
+  name: "Callable Range Note"
+  nominal: 1000
+  maturity: 4
+  legs:
+    - name: "coupon"
+      leg_type: coupon
+      frequency: quarterly
+      memory: false
+      condition: "(S_t >= 0.9*S0) & (S_t <= 1.1*S0)"
+      payoff: "nominal * 0.02"
+    - name: "autocall"
+      leg_type: autocall
+      frequency: annual
+      condition: "S_t >= 1.15 * S0"
+      payoff: "nominal"
+    - name: "maturity"
+      leg_type: maturity
+      condition: "True"
+      payoff: "nominal * np.maximum(S_T/S0, 0.7)"

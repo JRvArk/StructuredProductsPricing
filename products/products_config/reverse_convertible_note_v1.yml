@@ -1,0 +1,14 @@
+product:
+  name: "Reverse Convertible Note"
+  nominal: 1000
+  maturity: 1
+  legs:
+    - name: "fixed coupon"
+      leg_type: coupon
+      frequency: annual
+      condition: "True"
+      payoff: "nominal * 0.10"
+    - name: "maturity"
+      leg_type: maturity
+      condition: "True"
+      payoff: "np.where(S_T >= 0.8*S0, nominal, nominal*(S_T/S0))"

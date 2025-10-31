@@ -1,0 +1,20 @@
+product:
+  name: "Phoenix Note"
+  nominal: 1000
+  maturity: 5
+  legs:
+    - name: "coupon"
+      leg_type: coupon
+      frequency: quarterly
+      memory: true
+      condition: "S_t >= 0.8*S0"
+      payoff: "nominal * 0.02"     # 8% p.a. quarterly
+    - name: "autocall"
+      leg_type: autocall
+      frequency: annual
+      condition: "S_t >= 1.0*S0"
+      payoff: "nominal"
+    - name: "protection"
+      leg_type: maturity
+      condition: "True"
+      payoff: "np.where(S_T >= 0.6*S0, nominal, nominal*(S_T/S0))"
