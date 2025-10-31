@@ -1,6 +1,8 @@
 from __future__ import annotations
+
+from typing import List, Literal, Optional
+
 from pydantic import BaseModel, Field
-from typing import Literal, Optional, List
 
 LegType = Literal["coupon", "autocall", "maturity"]
 Frequency = Literal["annual", "semiannual", "quarterly"]

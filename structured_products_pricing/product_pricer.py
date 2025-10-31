@@ -1,8 +1,9 @@
-from structured_products_pricing.schemas.product_config import ProductConfig
+from pathlib import Path
+
 from structured_products_pricing.core.market_models.base import MarketModelBase
 from structured_products_pricing.core.payoff_engine.payoff_engine import PayoffEngine
 from structured_products_pricing.core.simulation_engine.simulation_engine import SimulationEngine
-from pathlib import Path
+from structured_products_pricing.schemas.product_config import ProductConfig
 
 
 class ProductPricer:

@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 import numpy as np
+
 from structured_products_pricing.core.payoff_engine.safe_evaluation import safe_eval
 from structured_products_pricing.schemas.product_config import ProductConfig
 

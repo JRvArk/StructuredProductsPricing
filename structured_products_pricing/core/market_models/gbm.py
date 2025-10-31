@@ -1,7 +1,7 @@
-import numpy as np
-
-from typing import Any
 from pathlib import Path
+from typing import Any
+
+import numpy as np
 
 from structured_products_pricing.core.market_models.base import MarketModelBase
 from structured_products_pricing.exceptions.exceptions import (

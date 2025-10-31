@@ -1,10 +1,10 @@
+from pathlib import Path
+from typing import List
+
 import numpy as np
 
-from typing import List
-from pathlib import Path
-
-from structured_products_pricing.core.simulation_engine.base import EngineBase
 from structured_products_pricing.core.market_models.base import MarketModelBase
+from structured_products_pricing.core.simulation_engine.base import EngineBase
 
 
 class SimulationEngine(EngineBase):

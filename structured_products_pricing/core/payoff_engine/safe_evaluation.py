@@ -1,6 +1,8 @@
 from __future__ import annotations
+
 import ast
 import operator as op
+
 import numpy as np
 
 _ALLOWED_FUNCS = {

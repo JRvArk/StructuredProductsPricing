@@ -1,11 +1,13 @@
-from structured_products_pricing.core.market_models.heston import HestonModel
-from structured_products_pricing.core.market_models.gbm import GBMModel
-from structured_products_pricing.product_pricer import ProductPricer
-from structured_products_pricing.schemas.product_config import ProductConfig
+import datetime
+import json
+from pathlib import Path
 
 import yaml
-from pathlib import Path
-import json
+
+from structured_products_pricing.core.market_models.gbm import GBMModel
+from structured_products_pricing.core.market_models.heston import HestonModel
+from structured_products_pricing.product_pricer import ProductPricer
+from structured_products_pricing.schemas.product_config import ProductConfig
 
 
 def main():
@@ -29,7 +31,10 @@ def main():
             market_models=[heston_model, gbm_model],
             cache_directory=cache_directory,
         ).price()
-        with open(f"./products/products_results/prices_{file_path.stem}.json", "w") as f:
+        with open(
+            f"./products/products_results/prices_{file_path.stem}_{datetime.datetime.now()}.json",
+            "w",
+        ) as f:
             json.dump(prices_per_product, f)
 
 
