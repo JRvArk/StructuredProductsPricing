@@ -1,12 +1,7 @@
 __version__ = "0.1.0"
 
-import structured_products_pricing.core.market_models.gbm
-import structured_products_pricing.core.market_models.heston
-import structured_products_pricing.product_pricer
+from structured_products_pricing.core.market_models.gbm import GBMModel
+from structured_products_pricing.core.market_models.heston import HestonModel
+from structured_products_pricing.product_pricer import ProductPricer
 
-__all__ = [
-    "__version__",
-    "structured_products_pricing.product_pricer",
-    "structured_products_pricing.core.market_models.heston",
-    "structured_products_pricing.core.market_models.gbm",
-]
+__all__ = ["__version__", "GBMModel", "HestonModel", "ProductPricer"]

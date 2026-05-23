@@ -46,9 +46,9 @@ class GBMModel(MarketModelBase):
         N_steps = int(self.T / self.dt)
         t = np.linspace(0, self.T, N_steps + 1)
 
-        np.random.seed(self.seed)
+        rng = np.random.default_rng(self.seed)
         # Generate random increments for all simulations: shape (n_sims, N_steps)
-        dW = np.random.normal(0.0, np.sqrt(self.dt), size=(self.n_sims, N_steps))
+        dW = rng.standard_normal((self.n_sims, N_steps)) * np.sqrt(self.dt)
         # cumulative sum to get Brownian paths; prepend zero at t=0
         W = np.concatenate((np.zeros((self.n_sims, 1)), np.cumsum(dW, axis=1)), axis=1)
 

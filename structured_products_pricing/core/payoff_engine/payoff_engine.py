@@ -73,7 +73,7 @@ class PayoffEngine:
             elif leg.leg_type == "maturity":
                 cond = eval_expr(leg.condition, S_T) & ~redeemed
                 mat_amt = eval_expr(leg.payoff, S_T)
-                pv += disc[-1] * np.where(~redeemed, np.where(cond, mat_amt, 0.0), 0.0)
+                pv += disc[-1] * np.where(cond, mat_amt, 0.0)
             else:
                 raise ValueError(f"Unknown leg_type: {leg.leg_type}")
 

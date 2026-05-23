@@ -112,7 +112,7 @@ class SafeEvaluator(ast.NodeVisitor):
             if base is not np:
                 raise ValueError("Only 'np' attribute calls are allowed")
             func = getattr(base, node.func.attr, None)
-            if func is None:
+            if func not in _ALLOWED_FUNCS.values():
                 raise ValueError(f"np.{node.func.attr} not permitted")
         else:
             func = self.visit(node.func)
