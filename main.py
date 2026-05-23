@@ -22,6 +22,7 @@ def main():
     # Simulate paths
     cache_directory = Path("./cached_market_paths")
 
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     for file_path in Path("./products/products_config").glob("*.yml"):
         with open(file_path, "r") as f:
             data = yaml.safe_load(f)
@@ -32,7 +33,7 @@ def main():
             cache_directory=cache_directory,
         ).price()
         with open(
-            f"./products/products_results/prices_{file_path.stem}_{datetime.datetime.now()}.json",
+            f"./products/products_results/prices_{file_path.stem}_{timestamp}.json",
             "w",
         ) as f:
             json.dump(prices_per_product, f)

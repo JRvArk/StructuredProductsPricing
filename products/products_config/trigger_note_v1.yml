@@ -16,5 +16,5 @@ product:
       payoff: "nominal"
     - name: "maturity protection"
       leg_type: maturity
-      condition: "S_T < 0.6 * S0 or S_T >= 0.6 * S0"
+      condition: "True"
       payoff: "np.where(S_T >= 0.6 * S0, nominal, nominal * (S_T / S0))"
